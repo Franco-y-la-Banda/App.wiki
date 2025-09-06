@@ -1,4 +1,4 @@
-<img width="3326" height="2653" alt="DC - TP Final" src="https://github.com/user-attachments/assets/ec8baacc-541b-4ee8-8563-48077a664dd3" />
+<img width="1776" height="907" alt="Captura de pantalla 2025-09-05 230210" src="https://github.com/user-attachments/assets/8e6ef91f-221d-4506-8080-4fcc6e1eed05" />
 
 
 # Explicación de cada clase y su estereotipo DDD
