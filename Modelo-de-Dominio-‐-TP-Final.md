@@ -4,7 +4,7 @@
 
 # Consideraciones Generales de Estereotipos DDD
 - `<<entity>>`: Objetos con identidad propia y lógica de negócio.
-- `<<value>>`: Objetos sin identidad propia, inmutables y definidos por sus atributos.
+- `<<value object>>`: Objetos sin identidad propia, inmutables y definidos por sus atributos.
 - `<<aggregate>>`: Conjunto de **entities** y **value objects** relacionados y con operaciones coherentes.
     - `<<agg root>>`: **entity** que se expone al exterior y determina el ciclo de vida de sus **aggregates**.
 - `<<repository>>`: Abstraen la persistencia y búsqueda de **entities** (*y aggregates*) en la base de datos.
@@ -23,7 +23,7 @@
         - delete(*entidad*);
 - `<<event>>`: Sucesos significativos del *dominio* que debe notificarse a otras partes interesadas.
 
-# Explicación de Cada Clase
+# Explicación de cada Clase
 ## User Aggregate
 - **User**: Representa al usuario del sistema, incluyendo nombre, correo, rol y preferencias.
     - **ProfilePhoto**: Imagen de perfil del usuario, opcional.
@@ -60,3 +60,31 @@
 - **AuditService**: Servicio para consultar el historial de auditoría.
 
 # Justificación de Decisiones de Diseño
+- Todas las clases relacionadas a un mismo requisito funcional se encuentran encapsuladas en un **aggregate root** para garantizar la consistencia de los datos dentro de cada agregado.
+- Solamente se seleccionaron como **entity** (*agg root*) aquellas clases que *se ajustan a la definición de **entity***, con los mínimos atributos.
+    - El resto de los atributos se particionan en uno o más **value object** para simplificar el diseño.
+
+# Relación entre Clases
+- **User**
+    - Puede realizar múltiples *Review*.
+    - Puede agregar o quitar varios destinos de su *Watchlist*.
+    - Lleva registro de *NotificationHistory*.
+    - Utiliza *AuthService* para autenticación y autorización.
+- **Destination**
+    - Puede ser seguido por múltiples *Wathlist* de diferentes usuarios.
+    - Puede recibir múltiples *Review*.
+    - Puede estar vinculado a múltiples *Event*.
+    - *No me termina de cerrar la relación con Notification >\_\<*
+- **Event**
+    - Es de una sola *Destination*.
+    - *No me termina de cerrar la relación con Notification >\_\<*
+- **Watchlist**
+    - Relaciona un *User* con una *Destination*.
+- **Review**
+    - Pertenece a una *Destination*.
+    - Es realizada por un *User*.
+- **Notification**
+    - **----HAY QUE CAMBIARLO----**
+    - *Por ahora*, siempre corresponde con *Event* y una *Destination* a la vez, pero el cambio en los datos de una Destination no deberían corresponderse a ningún Event y, sin embargo, la Notification debe generarse igual.
+- **NotificationHistory**
+    - Estado de una *Notification* para un *User*.
