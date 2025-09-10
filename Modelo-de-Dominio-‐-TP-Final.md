@@ -24,39 +24,39 @@
 - **\<\<event\>\>**: Sucesos significativos del *dominio* que debe notificarse a otras partes interesadas.
 
 # Explicación de Cada Clase
-## User aggregate
-- **User**:
-    - ProfilePhoto:
-    - NotificationPreference: 
-    - Role: 
-        - Permission: 
-    - AuthService: 
+## User Aggregate
+- **User**: Representa al usuario del sistema, incluyendo nombre, correo, rol y preferencias.
+    - **ProfilePhoto**: Imagen de perfil del usuario, opcional.
+    - **NotificationPreference**: Configuración para recibir notificaciones (tipo y frecuencia).
+    - **Role**: Define el tipo de usuario (Administrador o Usuario común).
+        - **Permission**: Acciones permitidas según el rol.
+- **AuthService**: Servicio de autenticación y autorización.
 
-## Destination aggregate
-- **Destination**: 
-    - DestinationPhoto:
-    - Coordinate: 
+## Destination Aggregate
+- **Destination**: Ciudad o lugar turístico con nombre, país, población y coordenadas.
+    - **DestinationPhoto**: Imagen representativa del destino.
+    - **Coordinate**: Latitud y longitud de la ubicación.
 
-## Event aggregate
-- **Event**:
+## Event Aggregate
+- **Event**: Eventos relevantes asociados a un destino.
 
-## Watchlist aggregate
-- **Watchlist**: 
+## Watchlist Aggregate
+- **Watchlist**: Lista personalizada de destinos que el usuario desea seguir.
 
-## Review aggregate
-- **Review**:
-    - Rating: 
-    - Comment: 
+## Review Aggregate
+- **Review**: Valoración privada de un destino.
+    - **Rating**: Puntuación de 1 a 5 estrellas (opcional).
+    - **Comment**: Comentario (opcional).
 
-## Notification aggregate
-- **Notification**: 
+## Notification Aggregate
+- **Notification**: Mensajes generados por el sistema ante cambios relevantes en los destinos, de interés para los usuarios.
 
-## Log aggregate
-- **AppLog**: 
-- **AdminDashBoardService**:
+## Log Aggregate
+- **AppLog**: Registro de errores y eventos del sistema.
+- **AdminDashBoardService**: Servicio que provee métricas y acceso a logs para el administrador.
 
-## Audit aggregate
-- **Audit**: 
-- **AuditService**: 
+## Audit Aggregate
+- **Audit**: Registro de acciones críticas realizadas por los usuarios.
+- **AuditService**: Servicio para consultar el historial de auditoría.
 
 # Justificación de Decisiones de Diseño
