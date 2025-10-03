@@ -1,5 +1,5 @@
 # Diagrama de Clases
-[(Abrir imagen)](https://github.com/user-attachments/assets/8e6ef91f-221d-4506-8080-4fcc6e1eed05)
+[(Abrir imagen)](https://github.com/user-attachments/assets/43fb93df-e14b-4ec6-92b6-e339a0dc58fb)
 <img width="1776" height="907" alt="Captura de pantalla 2025-10-03 230210" src="https://github.com/user-attachments/assets/43fb93df-e14b-4ec6-92b6-e339a0dc58fb" />
 
 # Consideraciones Generales de Estereotipos DDD
