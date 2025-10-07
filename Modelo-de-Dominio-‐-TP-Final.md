@@ -1,6 +1,7 @@
 # Diagrama de Clases
-[(Abrir imagen)](https://github.com/user-attachments/assets/43fb93df-e14b-4ec6-92b6-e339a0dc58fb)
-<img width="1776" height="907" alt="Captura de pantalla 2025-10-03 230210" src="https://github.com/user-attachments/assets/43fb93df-e14b-4ec6-92b6-e339a0dc58fb" />
+[(Abrir imagen)](https://github.com/user-attachments/assets/021b3634-0576-4f0b-bd53-c6c397f72365)
+<img width="3148" height="1568" alt="DC - TP Final" src="https://github.com/user-attachments/assets/021b3634-0576-4f0b-bd53-c6c397f72365" />
+
 
 # Consideraciones Generales de Estereotipos DDD
 - `<<entity>>`: Objetos con identidad propia y lógica de negócio.
