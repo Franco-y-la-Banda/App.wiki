@@ -1,6 +1,6 @@
 # Diagrama de Clases
-[(Abrir imagen)](https://github.com/user-attachments/assets/021b3634-0576-4f0b-bd53-c6c397f72365)
-<img width="3148" height="1568" alt="DC - TP Final" src="https://github.com/user-attachments/assets/021b3634-0576-4f0b-bd53-c6c397f72365" />
+[(Abrir imagen)](https://github.com/user-attachments/assets/f79661cd-3720-475b-8617-49670f76f64b)
+<img width="3148" height="1568" alt="DC - TP Final" src="https://github.com/user-attachments/assets/f79661cd-3720-475b-8617-49670f76f64b" />
 
 
 # Consideraciones Generales de Estereotipos DDD
