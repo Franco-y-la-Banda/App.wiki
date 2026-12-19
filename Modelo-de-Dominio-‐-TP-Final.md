@@ -1,91 +1,40 @@
-# Diagrama de Clases
-[(Abrir imagen)](https://github.com/user-attachments/assets/f79661cd-3720-475b-8617-49670f76f64b)
-<img width="3148" height="1568" alt="DC - TP Final" src="https://github.com/user-attachments/assets/f79661cd-3720-475b-8617-49670f76f64b" />
+# Modelo de Dominio ‐ TP Final
 
+Diagrama de clases del TP, en [Mermaid](https://mermaid.js.org/). Las fuentes están en [`design/`](https://github.com/Franco-y-la-Banda/App/tree/main/design).
 
-# Consideraciones Generales de Estereotipos DDD
-- `<<entity>>`: Objetos con identidad propia y lógica de negócio.
-- `<<value object>>`: Objetos sin identidad propia, inmutables y definidos por sus atributos.
-- `<<aggregate>>`: Conjunto de **entities** y **value objects** relacionados y con operaciones coherentes.
-    - `<<agg root>>`: **entity** que se expone al exterior y determina el ciclo de vida de sus **aggregates**.
-- `<<repository>>`: Abstraen la persistencia y búsqueda de **entities** (*y aggregates*) en la base de datos.
-    - Métodos generales:
-        - save(*entidad*); 
-        - update(*entidad*); 
-        - delete(*entidad*); 
-        - findByID(id);
-        - find(filter);
-- `<<factory>>`: Abstraen la creación de objetos complejos.
-- `<<service>>`: No poseen estado interno, encapsulan lógica de negócio.
-    - Métodos generales:
-        - create(*entidad*);
-        - read(*entidad*);
-        - update(*entidad*);
-        - delete(*entidad*);
-- `<<event>>`: Sucesos significativos del *dominio* que debe notificarse a otras partes interesadas.
+## Vista de agregados
 
-# Explicación de cada Clase
-## User Aggregate
-- **User**: Representa al usuario del sistema, incluyendo nombre, correo, rol y preferencias.
-    - **ProfilePhoto**: Imagen de perfil del usuario, opcional.
-    - **NotificationPreference**: Configuración para recibir notificaciones (tipo y frecuencia).
-    - **Role**: Define el tipo de usuario (Administrador o Usuario común).
-        - **Permission**: Acciones permitidas según el rol.
-- **AuthService**: Servicio de autenticación y autorización.
+![Vista de agregados](https://raw.githubusercontent.com/Franco-y-la-Banda/App/main/design/modelo-de-dominio-agregados.png)
 
-## Destination Aggregate
-- **Destination**: Ciudad o lugar turístico con nombre, país, población y coordenadas.
-    - **DestinationPhoto**: Imagen representativa del destino.
-    - **Coordinate**: Latitud y longitud de la ubicación.
+## Usuarios y aportes
 
-## Event Aggregate
-- **Event**: Eventos relevantes asociados a un destino.
+![Usuarios y aportes](https://raw.githubusercontent.com/Franco-y-la-Banda/App/main/design/modelo-de-dominio-usuarios.png)
 
-## Watchlist Aggregate
-- **Watchlist**: Lista personalizada de destinos que el usuario desea seguir.
+- **User**: extiende `IdentityUser` (ABP). Tiene `NotificationPreference` (`OnScreen`, `Email`, `Frequency`) y `ProfilePhoto` opcional. Roles y permisos son los de ABP.
+- **Watchlist**: 1—1 con `User`; contiene `WatchlistItem` (`DestinationId`, `DateAdded`). Cubre 6.1–6.3.
+- **Review**: clave (`DestinationId`, `UserId`); compone `Rating` (1–5) y `Comment` opcional. Público: promedio (5.4) y listado (5.5). Publica `ReviewCreatedEvent`.
+- **Experience**: `DestinationId`, `UserId`, `Title`, `Description`, `Valuation` (`Positive`/`Neutral`/`Negative`) y `Keywords`. Cubre 4.1–4.6.
 
-## Review Aggregate
-- **Review**: Valoración privada de un destino.
-    - **Rating**: Puntuación de 1 a 5 estrellas (opcional).
-    - **Comment**: Comentario (opcional).
+## Destinos y notificaciones
 
-## Notification Aggregate
-- **Notification**: Mensajes generados por el sistema ante cambios relevantes en los destinos, de interés para los usuarios.
+![Destinos y notificaciones](https://raw.githubusercontent.com/Franco-y-la-Banda/App/main/design/modelo-de-dominio-destinos.png)
 
-## Log Aggregate
-- **AppLog**: Registro de errores y eventos del sistema.
-- **AdminDashBoardService**: Servicio que provee métricas y acceso a logs para el administrador.
+- **Destination**: `WikiDataId`, `Name`, `Country`, `Region`, `Population`, `Coordinate` y `DestinationPhoto`. Publica `DestinationUpdatedEvent`; `DestinationFactory` lo crea desde GeoDB.
+- **Notification**: `DestinationId`, `Type` (`DestinationUpdated`/`NewReview`), `Title`, `Message` y `CreatedAt`. `UserNotification` (`UserId`, `NotificationId`, `IsRead`, `ReadAt`) guarda la lectura por usuario.
+- **NotificationDispatcher**: reacciona a `DestinationUpdatedEvent` y `ReviewCreatedEvent`, crea notificaciones y las asigna a los usuarios interesados. Cubre 7.1–7.4.
 
-## Audit Aggregate
-- **Audit**: Registro de acciones críticas realizadas por los usuarios.
-- **AuditService**: Servicio para consultar el historial de auditoría.
+## Monitoreo y auditoría
 
-# Justificación de Decisiones de Diseño
-- Todas las clases relacionadas a un mismo requisito funcional se encuentran encapsuladas en un **aggregate root** para garantizar la consistencia de los datos dentro de cada agregado.
-- Solamente se seleccionaron como **entity** (*agg root*) aquellas clases que *se ajustan a la definición de **entity***, con los mínimos atributos.
-    - El resto de los atributos se particionan en uno o más **value object** para simplificar el diseño.
+![Monitoreo y auditoría](https://raw.githubusercontent.com/Franco-y-la-Banda/App/main/design/modelo-de-dominio-monitoreo.png)
 
-# Relación entre Clases
-- **User**
-    - Puede realizar múltiples *Review*.
-    - Puede agregar o quitar varios destinos de su *Watchlist*.
-    - Lleva registro de *NotificationHistory*.
-    - Utiliza *AuthService* para autenticación y autorización.
-- **Destination**
-    - Puede ser seguido por múltiples *Wathlist* de diferentes usuarios.
-    - Puede recibir múltiples *Review*.
-    - Puede estar vinculado a múltiples *Event*.
-    - *No me termina de cerrar la relación con Notification >\_\<*
-- **Event**
-    - Es de una sola *Destination*.
-    - *No me termina de cerrar la relación con Notification >\_\<*
-- **Watchlist**
-    - Relaciona un *User* con una *Destination*.
-- **Review**
-    - Pertenece a una *Destination*.
-    - Es realizada por un *User*.
-- **Notification**
-    - **----HAY QUE CAMBIARLO----**
-    - *Por ahora*, siempre corresponde con *Event* y una *Destination* a la vez, pero el cambio en los datos de una Destination no deberían corresponderse a ningún Event y, sin embargo, la Notification debe generarse igual.
-- **NotificationHistory**
-    - Estado de una *Notification* para un *User*.
+- **SearchLog**: `UserId`, `DestinationId`, `Query`, `Country`, `Region`, `ResultCount` y `CreatedAt`. Cubre 8.3.
+- **ApiCallLog**: `Provider`, `Endpoint`, `DurationMs`, `Success`, `Error` y `CreatedAt`. Cubre 8.1.
+- **DashboardAppService** consulta logs y agregados para las métricas; **AuditQueryService** consulta `AuditLog`/`IdentitySecurityLog` de ABP (8.2/8.4).
+
+## Decisiones de diseño
+
+- Cada agregado agrupa lo que debe cambiar junto y expone una única raíz (`User`, `Destination`, `Watchlist`, `Review`, `Experience`, `Notification`); `SearchLog` y `ApiCallLog` son raíces independientes.
+- Los atributos sin identidad ni ciclo de vida propio son value objects (`Coordinate`, `Rating`, `Comment`, `NotificationPreference`, `ProfilePhoto`).
+- `Notification` y `UserNotification` se separan porque el estado de lectura es por usuario.
+- Identity, roles, permisos y auditoría los provee ABP (`<<external>>`); el modelo no los duplica.
+- Los servicios de aplicación no se dibujan: orquestan los casos de uso sobre los agregados.
